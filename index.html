@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bisang-1 | 에듀케레 영어 분석지</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2744;
+    --gold: #c8a84b;
+    --gold-light: #f0dfa0;
+    --bg: #f5f3ee;
+    --white: #ffffff;
+    --sidebar-w: 260px;
+    --accent: #2a4a8a;
+    --text: #1a1a2e;
+    --muted: #6b7280;
+    --border: #ddd8cc;
+    --green: #2d6a4f;
+    --green-light: #d8f3dc;
+    --red: #c0392b;
+    --red-light: #fde8e8;
+    --tab-active: var(--gold);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ── SIDEBAR ── */
+  #sidebar {
+    width: var(--sidebar-w);
+    background: var(--navy);
+    color: #e8e0d0;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 100;
+    border-right: 3px solid var(--gold);
+  }
+  .sidebar-header {
+    padding: 24px 18px 16px;
+    border-bottom: 1px solid rgba(200,168,75,0.3);
+  }
+  .sidebar-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .sidebar-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+  }
+  .sidebar-sub {
+    font-size: 11px;
+    color: rgba(200,168,75,0.7);
+    margin-top: 4px;
+  }
+  .sidebar-section {
+    padding: 12px 10px 6px 18px;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    font-weight: 700;
+  }
+  .passage-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    color: #c8c0b0;
+    padding: 10px 18px;
+    font-size: 12px;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+    line-height: 1.4;
+  }
+  .passage-btn:hover { background: rgba(200,168,75,0.1); color: #fff; }
+  .passage-btn.active {
+    background: rgba(200,168,75,0.15);
+    border-left-color: var(--gold);
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .passage-btn .p-num {
+    font-size: 10px;
+    opacity: 0.6;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  /* ── MAIN ── */
+  #main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* ── TABS ── */
+  #tab-bar {
+    background: var(--navy);
+    display: flex;
+    overflow-x: auto;
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    border-bottom: 3px solid var(--gold);
+    gap: 2px;
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.55);
+    padding: 14px 16px 11px;
+    font-size: 12px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -3px;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .tab-btn:hover { color: rgba(255,255,255,0.85); }
+  .tab-btn.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* ── CONTENT ── */
+  #content {
+    padding: 36px 40px;
+    max-width: 900px;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── PASSAGE TITLE HEADER ── */
+  .passage-header {
+    margin-bottom: 28px;
+    border-left: 5px solid var(--gold);
+    padding-left: 16px;
+  }
+  .passage-header .label {
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .passage-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--navy);
+    font-weight: 900;
+    line-height: 1.2;
+  }
+  .passage-header .author {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+    font-style: italic;
+    font-family: 'EB Garamond', serif;
+  }
+
+  /* ── FULL TEXT BOX ── */
+  .full-text-box {
+    background: var(--white);
+    border: 2px solid var(--navy);
+    border-left: 6px solid var(--gold);
+    border-radius: 4px;
+    padding: 24px 28px;
+    margin-bottom: 32px;
+    font-family: 'EB Garamond', serif;
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--text);
+  }
+  .full-text-box p { margin-bottom: 12px; }
+  .full-text-box p:last-child { margin-bottom: 0; }
+
+  /* Section title */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--navy);
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .icon {
+    width: 28px; height: 28px;
+    background: var(--navy);
+    color: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+  }
+
+  /* ── SENTENCE ANALYSIS ── */
+  .sentence-block {
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .sentence-block:last-child { border-bottom: none; }
+
+  .sent-num {
+    display: inline-block;
+    width: 26px; height: 26px;
+    background: var(--navy);
+    color: var(--gold);
+    border-radius: 50%;
+    font-size: 12px; font-weight: 700;
+    text-align: center; line-height: 26px;
+    margin-bottom: 10px;
+    font-family: 'EB Garamond', serif;
+  }
+
+  .eng-box {
+    background: #fafafa;
+    border: 1px solid #ccc;
+    border-left: 4px solid var(--accent);
+    border-radius: 3px;
+    padding: 12px 16px;
+    font-family: 'EB Garamond', serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .jikdok {
+    padding: 8px 16px;
+    font-size: 13px;
+    color: #444;
+    line-height: 1.8;
+    margin-bottom: 10px;
+  }
+  .jikdok .eng-part { color: var(--accent); font-family: 'EB Garamond', serif; font-style: italic; }
+  .jikdok .kor-part { color: #555; display: block; font-size: 12px; margin-top: 2px; padding-left: 8px; border-left: 2px solid var(--gold-light); }
+
+  .grammar-bullets { margin-top: 8px; }
+  .grammar-item {
+    background: #fffdf5;
+    border: 1px solid #ede8d0;
+    border-radius: 4px;
+    padding: 8px 14px;
+    margin-bottom: 6px;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  .grammar-item .g-name { color: var(--navy); font-weight: 700; }
+  .grammar-item .g-ex { color: var(--accent); font-family: 'EB Garamond', serif; font-style: italic; }
+  .grammar-item .g-point { color: #7a5c00; }
+
+  /* ── VOCAB ── */
+  .vocab-item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    flex-wrap: wrap;
+  }
+  .vocab-item:nth-child(odd) { background: #fafaf7; }
+  .vocab-word { font-family: 'EB Garamond', serif; font-size: 16px; font-weight: 700; color: var(--navy); min-width: 150px; }
+  .vocab-meaning { color: var(--text); flex: 1; min-width: 120px; }
+  .vocab-pos { color: var(--gold); font-size: 11px; font-style: italic; min-width: 50px; }
+  .vocab-deriv { color: var(--muted); font-size: 11px; font-family: 'EB Garamond', serif; flex: 1; }
+
+  /* ── GRAMMAR SUMMARY ── */
+  .grammar-summary-item {
+    margin-bottom: 20px;
+    padding: 16px 20px;
+    background: var(--white);
+    border-radius: 6px;
+    border-left: 4px solid var(--accent);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .gs-title { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .gs-body { font-size: 13px; line-height: 1.8; color: var(--text); }
+  .gs-point { margin-top: 6px; font-size: 12px; color: #7a5c00; background: #fffdf0; padding: 4px 10px; border-radius: 3px; }
+
+  /* ── TRANSLATION ── */
+  .translation-text {
+    background: var(--white);
+    border-radius: 6px;
+    padding: 24px 28px;
+    font-size: 14px;
+    line-height: 2.1;
+    color: var(--text);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    border-left: 4px solid var(--gold);
+  }
+
+  /* ── TOPIC ── */
+  .topic-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .topic-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .topic-content { font-size: 14px; line-height: 1.8; color: var(--text); }
+  .flow-steps { display: flex; gap: 0; margin-top: 8px; flex-wrap: wrap; }
+  .flow-step {
+    background: var(--navy);
+    color: #fff;
+    padding: 8px 16px;
+    font-size: 12px;
+    position: relative;
+  }
+  .flow-step:not(:last-child)::after {
+    content: '▶';
+    position: absolute;
+    right: -14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    font-size: 12px;
+    z-index: 1;
+  }
+  .flow-step:not(:first-child) { margin-left: 16px; }
+
+  /* ── QUIZ ── */
+  .quiz-item {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+    border-top: 3px solid var(--navy);
+  }
+  .quiz-q {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+    line-height: 1.7;
+  }
+  .quiz-passage {
+    font-family: 'EB Garamond', serif;
+    font-size: 14px;
+    line-height: 1.8;
+    background: #f8f8f6;
+    border: 1px solid #e0ddd5;
+    border-radius: 4px;
+    padding: 12px 16px;
+    margin: 10px 0;
+    color: #333;
+  }
+  .quiz-options { margin-top: 12px; }
+  .quiz-option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #f9f9f7;
+    border: 1.5px solid #e0ddd5;
+    border-radius: 5px;
+    padding: 10px 16px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--text);
+  }
+  .quiz-option:hover:not([disabled]) { border-color: var(--navy); background: #f0f0ff; }
+  .quiz-option.correct { background: var(--green-light); border-color: var(--green); color: var(--green); font-weight: 700; }
+  .quiz-option.wrong { background: var(--red-light); border-color: var(--red); color: var(--red); }
+  .quiz-explanation {
+    display: none;
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #f0f7ff;
+    border-left: 3px solid var(--accent);
+    font-size: 12px;
+    line-height: 1.7;
+    color: #2c3e6b;
+    border-radius: 0 4px 4px 0;
+  }
+  .quiz-explanation.show { display: block; }
+  .quiz-reset {
+    margin-top: 10px;
+    background: none;
+    border: 1.5px solid var(--navy);
+    border-radius: 4px;
+    padding: 6px 16px;
+    font-size: 12px;
+    cursor: pointer;
+    color: var(--navy);
+    font-family: 'Noto Sans KR', sans-serif;
+    transition: all 0.15s;
+    display: none;
+  }
+  .quiz-reset:hover { background: var(--navy); color: #fff; }
+  .quiz-reset.show { display: inline-block; }
+
+  /* Written answer */
+  .written-q {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+    border-top: 3px solid var(--gold);
+  }
+  .written-q .wq-title { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .written-q .wq-cond { font-size: 12px; color: var(--muted); margin-bottom: 12px; font-style: italic; }
+  .written-q textarea {
+    width: 100%;
+    min-height: 90px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 13px;
+    resize: vertical;
+    color: var(--text);
+    background: #fafafa;
+    outline: none;
+    transition: border 0.2s;
+  }
+  .written-q textarea:focus { border-color: var(--navy); background: #fff; }
+  .check-answer-btn {
+    margin-top: 10px;
+    background: var(--navy);
+    border: none;
+    border-radius: 4px;
+    padding: 8px 20px;
+    font-size: 12px;
+    cursor: pointer;
+    color: var(--gold);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 700;
+    transition: all 0.15s;
+  }
+  .check-answer-btn:hover { background: var(--accent); }
+  .model-answer {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: #f0fff4;
+    border-left: 3px solid var(--green);
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--green);
+    border-radius: 0 4px 4px 0;
+  }
+  .model-answer.show { display: block; }
+  .model-answer .ma-label { font-weight: 700; font-size: 11px; letter-spacing: 1px; margin-bottom: 4px; }
+
+  /* ── ANSWER KEY ── */
+  .answer-item {
+    display: flex;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+  .ans-num {
+    width: 28px; height: 28px;
+    background: var(--navy);
+    color: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .ans-content { flex: 1; font-size: 13px; line-height: 1.7; }
+  .ans-correct { font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .ans-explain { color: var(--muted); font-size: 12px; }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(200,168,75,0.4); border-radius: 3px; }
+
+  @media (max-width: 768px) {
+    :root { --sidebar-w: 220px; }
+    #content { padding: 20px 18px; }
+    .tab-btn { padding: 12px 10px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-brand">에듀케레 영수학원</div>
+    <div class="sidebar-title">Bisang-1</div>
+    <div class="sidebar-sub">Letters from Graduates</div>
+  </div>
+  <div class="sidebar-section">지문 선택</div>
+  <button class="passage-btn active" onclick="selectPassage(0)">
+    <span class="p-num">Passage 1</span>
+    Compare Apples to Apples
+  </button>
+  <button class="passage-btn" onclick="selectPassage(1)">
+    <span class="p-num">Passage 2</span>
+    Don't Be Afraid to Speak Up
+  </button>
+  <button class="passage-btn" onclick="selectPassage(2)">
+    <span class="p-num">Passage 3</span>
+    Use Energy on What You Can Control
+  </button>
+</nav>
+
+<!-- MAIN -->
+<div id="main">
+  <div id="tab-bar">
+    <button class="tab-btn active" onclick="selectTab('full-text')">① 전문</button>
+    <button class="tab-btn" onclick="selectTab('analysis')">② 문장분석</button>
+    <button class="tab-btn" onclick="selectTab('vocab')">③ 핵심단어</button>
+    <button class="tab-btn" onclick="selectTab('translation')">④ 전문해석</button>
+    <button class="tab-btn" onclick="selectTab('topic')">⑤ 주제·요지</button>
+    <button class="tab-btn" onclick="selectTab('quiz')">⑥ 변형문제</button>
+  </div>
+  <div id="content">
+    <!-- panels injected by JS -->
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════
+   DATA
+═══════════════════════════════════════════ */
+const passages = [
+
+/* ── PASSAGE 0 ── */
+{
+  id: 'p0',
+  num: 'Passage 1',
+  title: 'Compare Apples to Apples',
+  author: 'Nahyeon Kim · Class of 2024',
+  fullText: [
+    `Welcome to a new season of High School Magazine. To start off the new school year on the right foot, we asked some of our recent graduates to give us tips on how to succeed in the coming year and beyond.`,
+    `In high school, everyone told me how talented an artist I was, so I dreamed of becoming an illustrator. In university, though, everyone seemed much more talented than me, and they all worked so hard that I felt small in comparison. I thought about giving up my dream of becoming an artist. Then one day, I happened to see a drawing I had won an award for from middle school on the kitchen wall. I was embarrassed because it wasn't very good.`,
+    `People say you shouldn't compare apples to oranges, and they're right. That's why it doesn't make sense to compare yourself to Internet personalities or even people in your real life. Maybe they had an advantage, or even a disadvantage, that you didn't. If you are going to compare yourself to anyone, the only fair comparison is "yesterday-you." Only you know where you started and how much effort you've put in. I couldn't see the progress in my ability when I only compared myself to others. Everyone develops differently. I'm able to see now the drawing in the kitchen was full of mistakes that I no longer make. It is empowering to see how I have improved rather than to envy the success of others. Your competition isn't the person next door or the influencer on social media: it's you.`
+  ],
+  sentences: [
+    {
+      eng: "Welcome to a new season of High School Magazine.",
+      jikdok: [
+        { e: "Welcome to / a new season / of High School Magazine.", k: "환영합니다 / 새 시즌에 / 고교 매거진의" }
+      ],
+      grammar: [
+        { name: "감탄문·환영 표현 (Welcome to)", ex: "Welcome to a new season", point: "Welcome to + 명사구: 특정 장소·상황으로의 환영 표현. 수능에서 편지 도입부나 글 시작 문장으로 자주 출제." }
+      ]
+    },
+    {
+      eng: "To start off the new school year on the right foot, we asked some of our recent graduates to give us tips on how to succeed in the coming year and beyond.",
+      jikdok: [
+        { e: "To start off the new school year / on the right foot,", k: "새 학년을 잘 시작하기 위해," },
+        { e: "we asked some of our recent graduates / to give us tips / on how to succeed / in the coming year and beyond.", k: "우리는 최근 졸업생 몇 명에게 / 조언을 해달라고 요청했습니다 / 어떻게 성공할지에 대한 / 올해와 그 이후에." }
+      ],
+      grammar: [
+        { name: "부사적 to부정사 (목적)", ex: "To start off the new school year on the right foot", point: "목적을 나타내는 to부정사 부사적 용법. 문장 앞에 위치할 때 '~하기 위해'로 해석." },
+        { name: "ask + 목적어 + to부정사 (5형식)", ex: "we asked some of our recent graduates to give us tips", point: "ask/want/tell + 목적어 + to V 구조. 5형식 동사 목적격보어." },
+        { name: "간접의문문 (how to + V)", ex: "tips on how to succeed", point: "how to + 동사원형: '어떻게 ~할지'의 명사구. on의 목적어로 쓰인 간접의문문." }
+      ]
+    },
+    {
+      eng: "In high school, everyone told me how talented an artist I was, so I dreamed of becoming an illustrator.",
+      jikdok: [
+        { e: "In high school, / everyone told me / how talented an artist I was,", k: "고등학교 때 / 모두가 내게 말했습니다 / 내가 얼마나 재능 있는 예술가인지," },
+        { e: "so I dreamed of becoming an illustrator.", k: "그래서 나는 삽화가가 되는 것을 꿈꿨습니다." }
+      ],
+      grammar: [
+        { name: "간접의문문 (how + 형용사)", ex: "how talented an artist I was", point: "how + 형용사 + 주어 + 동사 어순. '얼마나 ~한지'의 명사절. 도치 주의." },
+        { name: "동명사의 목적어 역할", ex: "dreamed of becoming an illustrator", point: "dream of + 동명사: 전치사 뒤에는 반드시 동명사. dream of to become(×)" }
+      ]
+    },
+    {
+      eng: "In university, though, everyone seemed much more talented than me, and they all worked so hard that I felt small in comparison.",
+      jikdok: [
+        { e: "In university, though, / everyone seemed / much more talented than me,", k: "하지만 대학에서는 / 모두가 훨씬 더 재능 있어 보였고," },
+        { e: "and they all worked so hard / that I felt small in comparison.", k: "그들은 모두 너무 열심히 일해서 / 나는 비교하면 초라하게 느껴졌습니다." }
+      ],
+      grammar: [
+        { name: "so ~ that 결과 구문", ex: "worked so hard that I felt small", point: "'너무 ~해서 …하다'의 결과절. so + 형용사/부사 + that절 구조. 수능 빈칸·어법 단골." },
+        { name: "비교급 강조 부사 (much)", ex: "much more talented than me", point: "비교급 앞에 much/even/far/still/a lot으로 강조. very는 비교급 강조 불가(×)" }
+      ]
+    },
+    {
+      eng: "I thought about giving up my dream of becoming an artist.",
+      jikdok: [
+        { e: "I thought about / giving up my dream / of becoming an artist.", k: "나는 생각했습니다 / 내 꿈을 포기하는 것에 대해 / 예술가가 되는 것의." }
+      ],
+      grammar: [
+        { name: "전치사 + 동명사 (think about ~ing)", ex: "thought about giving up", point: "전치사 about의 목적어로 동명사 사용. 'think about to give(×)' 오류 주의." }
+      ]
+    },
+    {
+      eng: "Then one day, I happened to see a drawing I had won an award for from middle school on the kitchen wall.",
+      jikdok: [
+        { e: "Then one day, / I happened to see / a drawing / I had won an award for / from middle school / on the kitchen wall.", k: "그러던 어느 날 / 우연히 보게 되었습니다 / 그림 하나를 / 내가 상을 받았던 / 중학교 시절 / 부엌 벽에 있는." }
+      ],
+      grammar: [
+        { name: "happen to + 동사원형 (우연히 ~하다)", ex: "I happened to see a drawing", point: "'우연히 ~하다'의 관용 표현. happen to V = come across accidentally. 수능 독해 빈출." },
+        { name: "관계대명사 생략 (목적격)", ex: "a drawing (that) I had won an award for", point: "목적격 관계대명사 that/which 생략 가능. 전치사 for가 관계절 끝에 남는 구조." },
+        { name: "과거완료 (대과거)", ex: "I had won an award for", point: "주절의 과거(happened) 이전에 일어난 일. had + p.p. = 대과거." }
+      ]
+    },
+    {
+      eng: "I was embarrassed because it wasn't very good.",
+      jikdok: [
+        { e: "I was embarrassed / because it wasn't very good.", k: "나는 당황스러웠습니다 / 그것이 그다지 좋지 않았기 때문에." }
+      ],
+      grammar: [
+        { name: "감정 형용사 (embarrassed)", ex: "I was embarrassed", point: "감정 유발: embarrassing(원인) vs. 감정 경험: embarrassed(결과). 수능 어법 출제 포인트." }
+      ]
+    },
+    {
+      eng: "People say you shouldn't compare apples to oranges, and they're right.",
+      jikdok: [
+        { e: "People say / you shouldn't compare apples to oranges, / and they're right.", k: "사람들은 말합니다 / 사과와 오렌지를 비교해서는 안 된다고 / 그리고 그들이 옳습니다." }
+      ],
+      grammar: [
+        { name: "명사절 접속사 that 생략", ex: "People say (that) you shouldn't compare", point: "say/think/know 등 뒤에 명사절 that 생략 가능. should not의 줄임말 shouldn't." }
+      ]
+    },
+    {
+      eng: "That's why it doesn't make sense to compare yourself to Internet personalities or even people in your real life.",
+      jikdok: [
+        { e: "That's why / it doesn't make sense / to compare yourself / to Internet personalities / or even people in your real life.", k: "그것이 바로 / 말이 되지 않는 이유입니다 / 자신을 비교하는 것이 / 인터넷 유명인들이나 / 심지어 실생활의 사람들과." }
+      ],
+      grammar: [
+        { name: "That's why ~ (결과 관계부사절)", ex: "That's why it doesn't make sense", point: "That is why + 결과절. 앞 내용의 결과를 이끄는 관계부사절 구조. That's because(원인)와 구별." },
+        { name: "가주어 it + 진주어 to부정사", ex: "it doesn't make sense to compare yourself", point: "it은 가주어, to compare yourself가 진주어. make sense = '말이 되다'" }
+      ]
+    },
+    {
+      eng: "Maybe they had an advantage, or even a disadvantage, that you didn't.",
+      jikdok: [
+        { e: "Maybe they had an advantage, / or even a disadvantage, / that you didn't.", k: "아마도 그들은 이점을 가졌을 수도 있습니다 / 또는 심지어 불리한 점을 / 당신이 갖지 못했던." }
+      ],
+      grammar: [
+        { name: "관계대명사 that (목적격)", ex: "an advantage that you didn't (have)", point: "주절 명사 수식. 관계절 안에서 동사의 목적어 역할. 뒤에 have 생략 가능." }
+      ]
+    },
+    {
+      eng: "If you are going to compare yourself to anyone, the only fair comparison is \"yesterday-you.\"",
+      jikdok: [
+        { e: "If you are going to compare yourself to anyone,", k: "만약 누군가와 자신을 비교하려 한다면," },
+        { e: "the only fair comparison is \"yesterday-you.\"", k: "유일하게 공정한 비교 대상은 '어제의 나'입니다." }
+      ],
+      grammar: [
+        { name: "조건 부사절 (if절)", ex: "If you are going to compare yourself to anyone", point: "조건의 if절에서는 미래 대신 현재시제 사용. be going to는 예외적으로 가능(의지)." }
+      ]
+    },
+    {
+      eng: "Only you know where you started and how much effort you've put in.",
+      jikdok: [
+        { e: "Only you know / where you started / and how much effort you've put in.", k: "오직 당신만이 압니다 / 당신이 어디서 시작했는지 / 그리고 얼마나 많은 노력을 기울였는지." }
+      ],
+      grammar: [
+        { name: "간접의문문 병렬 (where / how much)", ex: "where you started and how much effort you've put in", point: "know의 목적어로 두 개의 간접의문문 병렬. 어순: 의문사 + 주어 + 동사." },
+        { name: "현재완료 (경험·결과)", ex: "how much effort you've put in", point: "have/has + p.p.: 과거에서 현재까지의 경험·결과·계속. put in effort = '노력을 기울이다'" }
+      ]
+    },
+    {
+      eng: "I couldn't see the progress in my ability when I only compared myself to others.",
+      jikdok: [
+        { e: "I couldn't see the progress in my ability / when I only compared myself to others.", k: "나는 내 능력의 발전을 볼 수 없었습니다 / 오직 다른 사람들과 자신을 비교했을 때." }
+      ],
+      grammar: [
+        { name: "시간 부사절 (when절)", ex: "when I only compared myself to others", point: "when + 과거시제: 과거 습관적 상황. only 부사의 위치(동사 앞) 주의." }
+      ]
+    },
+    {
+      eng: "Everyone develops differently.",
+      jikdok: [
+        { e: "Everyone develops differently.", k: "모든 사람은 다르게 성장합니다." }
+      ],
+      grammar: [
+        { name: "단수 취급 부정대명사 (Everyone)", ex: "Everyone develops differently", point: "everyone/someone/anyone + 단수동사. develops(○) / develop(×)" }
+      ]
+    },
+    {
+      eng: "I'm able to see now the drawing in the kitchen was full of mistakes that I no longer make.",
+      jikdok: [
+        { e: "I'm able to see now / the drawing in the kitchen / was full of mistakes / that I no longer make.", k: "이제 알 수 있습니다 / 부엌에 있는 그림이 / 실수로 가득했지만 / 내가 더 이상 저지르지 않는." }
+      ],
+      grammar: [
+        { name: "be able to (능력)", ex: "I'm able to see now", point: "be able to = can. 현재형으로 현재 능력 표현. now의 위치가 문중에 오는 어순 주의." },
+        { name: "관계대명사 that (목적격 생략 가능)", ex: "mistakes that I no longer make", point: "목적격 관계대명사 that. no longer = '더 이상 ~않다'" }
+      ]
+    },
+    {
+      eng: "It is empowering to see how I have improved rather than to envy the success of others.",
+      jikdok: [
+        { e: "It is empowering / to see how I have improved / rather than to envy the success of others.", k: "힘이 납니다 / 내가 얼마나 발전했는지를 보는 것이 / 다른 사람들의 성공을 부러워하는 것보다." }
+      ],
+      grammar: [
+        { name: "가주어 it + 진주어 to부정사", ex: "It is empowering to see how I have improved", point: "It(가주어) ~ to see(진주어). empowering = 형용사(힘을 주는). 현재분사형 형용사." },
+        { name: "rather than + to부정사 병렬", ex: "rather than to envy the success of others", point: "rather than A than B: A 대신 B. 앞 to see와 병렬 구조 유지." }
+      ]
+    },
+    {
+      eng: "Your competition isn't the person next door or the influencer on social media: it's you.",
+      jikdok: [
+        { e: "Your competition isn't / the person next door / or the influencer on social media: / it's you.", k: "당신의 경쟁 상대는 / 옆집 사람이나 / 소셜 미디어의 인플루언서가 아닙니다 / 그것은 바로 당신 자신입니다." }
+      ],
+      grammar: [
+        { name: "콜론(:) 동격·부연 설명", ex: "it's you", point: "콜론 뒤에 앞 내용을 부연·강조하는 동격 표현. 강조를 위해 짧은 문장 사용." }
+      ]
+    }
+  ],
+  vocab: [
+    { word: "talented", meaning: "재능 있는", pos: "adj.", deriv: "talent (n.)" },
+    { word: "illustrator", meaning: "삽화가, 일러스트레이터", pos: "n.", deriv: "illustrate (v.), illustration (n.)" },
+    { word: "embarrassed", meaning: "당황한, 창피한", pos: "adj.", deriv: "embarrass (v.), embarrassment (n.)" },
+    { word: "comparison", meaning: "비교", pos: "n.", deriv: "compare (v.), comparative (adj.)" },
+    { word: "advantage", meaning: "이점, 유리한 점", pos: "n.", deriv: "advantageous (adj.)" },
+    { word: "disadvantage", meaning: "불리한 점, 단점", pos: "n.", deriv: "disadvantageous (adj.)" },
+    { word: "progress", meaning: "발전, 진보", pos: "n./v.", deriv: "progressive (adj.)" },
+    { word: "empowering", meaning: "힘을 주는, 역량을 키우는", pos: "adj.", deriv: "empower (v.), empowerment (n.)" },
+    { word: "envy", meaning: "부러워하다; 부러움", pos: "v./n.", deriv: "envious (adj.), enviously (adv.)" },
+    { word: "competition", meaning: "경쟁, 경쟁자", pos: "n.", deriv: "compete (v.), competitive (adj.)" },
+    { word: "personality", meaning: "개성 있는 인물; 성격", pos: "n.", deriv: "personal (adj.), personally (adv.)" },
+    { word: "influencer", meaning: "인플루언서, 영향력 있는 사람", pos: "n.", deriv: "influence (n./v.)" }
+  ],
+  grammarSummary: [
+    {
+      title: "1. 가주어 it ~ 진주어 to부정사",
+      body: "본문에서 'It is empowering to see how I have improved'는 it이 가주어이고 to see 이하가 진주어인 구문이다. 'it doesn't make sense to compare yourself' 역시 같은 구조다.",
+      point: "★ 출제포인트: 빈칸에 it 또는 to부정사를 채우는 문제로 출제. 가주어와 진주어의 호응 관계 확인."
+    },
+    {
+      title: "2. 과거완료 (대과거) vs 단순과거",
+      body: "'a drawing I had won an award for from middle school'에서 과거완료(had won)는 주절의 과거(happened to see)보다 더 이전에 일어난 사건을 나타낸다.",
+      point: "★ 출제포인트: 과거완료가 단순과거로 바뀌면 시제 오류. 어법 오류 찾기 유형에서 단골 출제."
+    },
+    {
+      title: "3. so ~ that 결과 구문",
+      body: "'they all worked so hard that I felt small in comparison'에서 'so + 부사 + that + 결과절' 구조가 쓰였다. '너무 ~해서 …하다'의 결과를 이끈다.",
+      point: "★ 출제포인트: such ~ that과의 구별(such + 명사구). 수능 빈칸·어법 출제 빈도 높음."
+    },
+    {
+      title: "4. 관계대명사 목적격 생략",
+      body: "'a drawing (that) I had won an award for'와 'mistakes that I no longer make'에서 목적격 관계대명사가 나타난다. 전자는 생략 가능하고, 후자는 명시되어 있다.",
+      point: "★ 출제포인트: 목적격 관계대명사 생략 가능 여부 판단. 전치사 + 관계대명사 구조에서는 생략 불가."
+    },
+    {
+      title: "5. 부사적 to부정사 (목적) vs 동명사 (전치사 목적어)",
+      body: "'To start off the new school year'(목적의 to부정사)와 'dreamed of becoming'(전치사 of의 목적어인 동명사)이 대비된다. 전치사 뒤에는 반드시 동명사가 와야 한다.",
+      point: "★ 출제포인트: 전치사 뒤 to부정사 사용 오류가 어법 문제의 핵심 함정."
+    }
+  ],
+  translation: `고교 매거진의 새 시즌에 오신 것을 환영합니다. 새 학년도를 잘 시작하기 위해, 저희는 최근 졸업생 몇 명에게 올해와 앞으로의 성공을 위한 조언을 부탁했습니다.
+
+고등학교 때 주변의 모든 사람들이 나를 재능 있는 예술가라고 칭찬했기에, 나는 삽화가가 되는 꿈을 키웠습니다. 그러나 대학에 가보니 모두가 나보다 훨씬 더 재능이 있어 보였고, 그들은 너무 열심히 해서 비교하면 내가 초라하게 느껴졌습니다. 예술가의 꿈을 포기할까 생각도 해봤습니다. 그러던 어느 날, 부엌 벽에 중학교 때 상을 받았던 그림이 걸려 있는 걸 우연히 보게 되었습니다. 그림이 별로 좋지 않아서 창피했습니다.
+
+사람들은 사과와 오렌지를 비교하지 말라고들 합니다. 맞는 말입니다. 그래서 자신을 인터넷 유명인이나 실생활의 사람들과 비교하는 것은 말이 되지 않습니다. 어쩌면 그들은 당신이 갖지 못한 이점, 혹은 불리한 점이 있었을 수도 있습니다. 만약 누군가와 비교하겠다면, 유일하게 공정한 비교 상대는 '어제의 나'뿐입니다. 어디서 출발했고 얼마나 노력했는지는 오직 자신만이 압니다. 다른 사람과만 비교했을 때는 나의 성장을 볼 수 없었습니다. 사람마다 성장 속도는 다릅니다. 이제 부엌의 그림이 내가 더 이상 저지르지 않는 실수들로 가득했음을 알 수 있습니다. 다른 사람의 성공을 부러워하는 것보다 내가 얼마나 발전했는지를 보는 것이 훨씬 힘이 됩니다. 당신의 경쟁 상대는 옆집 사람도, 소셜 미디어의 인플루언서도 아닙니다. 바로 당신 자신입니다.`,
+  topic: {
+    subject: "과거의 자신과의 비교를 통한 진정한 자기 성장 인식",
+    gist: "타인과의 비교는 공정하지 않으며, 유일하게 의미 있는 비교 대상은 어제의 자신이다. 자신의 발전 과정을 바라볼 때 진정한 성장의 힘을 얻을 수 있다.",
+    flow: ["도입: 대학에서의 비교로 인한 좌절감과 꿈 포기 위기", "전개: 중학교 그림 발견 → 타인과의 비교는 불공정함을 깨달음", "핵심: 유일한 공정한 비교 상대는 '어제의 나'", "결론: 자신의 발전에 집중할 때 진정한 성장이 가능함"]
+  },
+  quiz: [
+    {
+      type: 'mc',
+      qnum: 1,
+      question: "1. 다음 글의 주제로 가장 적절한 것은?",
+      options: [
+        "① 대학 생활에서의 경쟁의 중요성",
+        "② 예술적 재능 개발을 위한 꾸준한 연습의 필요성",
+        "③ 타인과의 비교 대신 자신의 성장에 집중하는 것의 가치",
+        "④ 인터넷 유명인의 영향에서 벗어나는 방법",
+        "⑤ 소셜 미디어가 자존감에 미치는 부정적 영향"
+      ],
+      answer: 2,
+      explanation: "글 전체의 핵심 주장은 타인과의 비교가 아닌 '어제의 나'와 비교하며 자신의 성장을 확인하는 것이 가치 있다는 것이다."
+    },
+    {
+      type: 'mc',
+      qnum: 2,
+      question: "2. 다음 빈칸에 들어갈 말로 가장 적절한 것은?\n\nIf you are going to compare yourself to anyone, the only fair comparison is ___________.",
+      options: [
+        "① the most successful person around you",
+        "② someone who shares your background",
+        "③ your classmates in school",
+        "④ \"yesterday-you\"",
+        "⑤ the influencer on social media"
+      ],
+      answer: 3,
+      explanation: "글쓴이는 타인과의 비교가 불공정하다고 하며, 유일하게 공정한 비교 대상은 '어제의 나(yesterday-you)'라고 직접 밝히고 있다."
+    },
+    {
+      type: 'mc',
+      qnum: 3,
+      question: "3. 다음 밑줄 친 부분 중 어법상 틀린 것은?\n\n① In high school, everyone told me how talented an artist I was. Then one day, I ② happened to see a drawing I ③ had won an award for from middle school. It is ④ empowering to see how I have improved rather than ⑤ to envying the success of others.",
+      options: [
+        "① how talented an artist I was",
+        "② happened to see",
+        "③ had won an award for",
+        "④ empowering",
+        "⑤ to envying"
+      ],
+      answer: 4,
+      explanation: "rather than 뒤에는 to부정사와 병렬 구조를 이루어야 하므로 'to envy'가 되어야 한다. 'to envying'은 틀린 형태."
+    },
+    {
+      type: 'mc',
+      qnum: 4,
+      question: "4. 다음 글의 내용과 일치하지 않는 것은?",
+      options: [
+        "① 글쓴이는 고등학교 때 재능 있는 예술가라는 말을 많이 들었다.",
+        "② 대학에서 주변 사람들이 더 재능 있어 보여 꿈을 포기할 생각을 했다.",
+        "③ 중학교 때 상을 받은 그림을 보고 그림이 매우 훌륭하다고 느꼈다.",
+        "④ 타인과의 비교가 자신의 발전을 보지 못하게 했다고 말하고 있다.",
+        "⑤ 진정한 경쟁 상대는 다른 사람이 아니라 자기 자신이라고 결론 내린다."
+      ],
+      answer: 2,
+      explanation: "본문에서 글쓴이는 중학교 그림을 보고 '별로 좋지 않아서 창피했다(embarrassed because it wasn't very good)'고 했다. ③이 불일치."
+    },
+    {
+      type: 'mc',
+      qnum: 5,
+      question: "5. 주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?\n\n[주어진 글] In high school, everyone told me how talented an artist I was, so I dreamed of becoming an illustrator.\n\n(A) People say you shouldn't compare apples to oranges, and they're right. The only fair comparison is \"yesterday-you.\"\n(B) In university, though, everyone seemed much more talented than me, and I thought about giving up my dream.\n(C) Then one day, I happened to see a drawing I had won an award for from middle school on the kitchen wall. I was embarrassed because it wasn't very good.",
+      options: [
+        "① (A)-(B)-(C)",
+        "② (B)-(A)-(C)",
+        "③ (B)-(C)-(A)",
+        "④ (C)-(A)-(B)",
+        "⑤ (C)-(B)-(A)"
+      ],
+      answer: 2,
+      explanation: "고교 칭찬(주어진 글) → 대학에서의 좌절(B) → 중학 그림 발견·깨달음(C) → 비교의 교훈(A) 순서가 자연스럽다."
+    }
+  ],
+  written: [
+    {
+      title: "서술형 1. 빈칸 완성",
+      instruction: "다음 빈칸 (A), (B)에 들어갈 말을 본문에서 찾아 각각 1단어로 쓰시오.",
+      question: "The writer argues that comparing yourself to others is unfair. Instead, the only __(A)__ comparison is with '__(B)__-you,' because only you know your own starting point and the effort you've invested.",
+      modelAnswer: "(A) fair  (B) yesterday"
+    },
+    {
+      title: "서술형 2. 내용 서술",
+      instruction: "글쓴이가 대학에서 꿈을 포기하려다 마음을 바꾸게 된 계기와 깨달음을 우리말 50자 내외로 쓰시오.",
+      question: "",
+      modelAnswer: "부엌 벽에 걸린 중학교 수상 그림을 우연히 보고 과거의 실수를 더 이상 반복하지 않는다는 것을 깨달으며, 타인이 아닌 어제의 자신과 비교하는 것이 진정한 성장임을 알게 되었다."
+    }
+  ]
+},
+
+/* ── PASSAGE 1 ── */
+{
+  id: 'p1',
+  num: 'Passage 2',
+  title: "Don't Be Afraid to Speak Up",
+  author: 'Elias Walter · Class of 2025',
+  fullText: [
+    `Do you share your opinion in class discussions, or do you just stay silent and keep it to yourself? Like many of you, I often found myself in the second group. A little black hole inside of me swallowed my voice when I considered speaking up. The consequences of being ridiculed or being wrong were always on my mind.`,
+    `Then, after a particularly heated conversation in class, I asked myself, "What am I afraid of?" I was scared that bad things would happen, but I never thought about good things. When I noticed others taking risks, I knew that I needed to do the same in order to participate. Many people are scared to speak up, but a lot of them do it anyway because they think it's worth it. So I left my comfort zone and started to speak up. I grew intellectually and socially by expressing myself more clearly. I got closer to friends who liked how open I was with them. Now I have more people with whom I can talk, share my ideas, and learn new things. Remember, taking the risk of expressing yourself can be extremely rewarding in unexpected ways.`
+  ],
+  sentences: [
+    {
+      eng: "Do you share your opinion in class discussions, or do you just stay silent and keep it to yourself?",
+      jikdok: [
+        { e: "Do you share your opinion / in class discussions,", k: "수업 토론에서 자신의 의견을 말하나요," },
+        { e: "or do you just stay silent / and keep it to yourself?", k: "아니면 그냥 침묵하고 / 혼자만 간직하나요?" }
+      ],
+      grammar: [
+        { name: "선택 의문문 (or)", ex: "Do you share ~ or do you just stay silent", point: "A or B 선택 의문문. 독자에게 직접 질문하며 공감 유도하는 수사적 장치." },
+        { name: "재귀대명사 (keep ~ to oneself)", ex: "keep it to yourself", point: "keep ~ to oneself: '혼자만 간직하다'의 관용표현. 주어와 재귀대명사 일치 주의." }
+      ]
+    },
+    {
+      eng: "Like many of you, I often found myself in the second group.",
+      jikdok: [
+        { e: "Like many of you, / I often found myself / in the second group.", k: "여러분들 중 많은 사람들처럼 / 나는 종종 나 자신이 / 두 번째 그룹에 있음을 발견했습니다." }
+      ],
+      grammar: [
+        { name: "find + 목적어 + 보어 (5형식)", ex: "found myself in the second group", point: "find + 재귀대명사 + 전치사구: '~한 상황에 처해 있음을 알다'. 5형식 구조." }
+      ]
+    },
+    {
+      eng: "A little black hole inside of me swallowed my voice when I considered speaking up.",
+      jikdok: [
+        { e: "A little black hole inside of me / swallowed my voice / when I considered speaking up.", k: "내 안의 작은 블랙홀이 / 내 목소리를 삼켜버렸습니다 / 발언하려고 생각했을 때." }
+      ],
+      grammar: [
+        { name: "동명사 목적어 (consider ~ing)", ex: "considered speaking up", point: "consider는 목적어로 동명사만 취함. consider to speak(×). 동명사 목적어 동사: avoid, enjoy, finish, mind, give up 등." }
+      ]
+    },
+    {
+      eng: "The consequences of being ridiculed or being wrong were always on my mind.",
+      jikdok: [
+        { e: "The consequences / of being ridiculed / or being wrong / were always on my mind.", k: "결과들이 / 조롱당하는 것의 / 또는 틀리는 것의 / 항상 내 마음속에 있었습니다." }
+      ],
+      grammar: [
+        { name: "동명사의 수동태 (being p.p.)", ex: "of being ridiculed", point: "동명사 수동: being + p.p. '조롱당하는 것'. 능동 동명사(ridiculing)와 구별." },
+        { name: "수 일치 (주어 consequences)", ex: "The consequences ~ were", point: "주어가 consequences(복수)이므로 were 사용. of 이하 수식어구에 현혹되지 않도록 주의." }
+      ]
+    },
+    {
+      eng: "Then, after a particularly heated conversation in class, I asked myself, \"What am I afraid of?\"",
+      jikdok: [
+        { e: "Then, after a particularly heated conversation in class, / I asked myself, / \"What am I afraid of?\"", k: "그 다음, 특히 열띤 수업 대화 후에 / 나는 자신에게 물었습니다 / '나는 무엇이 두려운가?'" }
+      ],
+      grammar: [
+        { name: "전치사로 끝나는 의문문", ex: "What am I afraid of?", point: "be afraid of에서 of가 문장 끝에 남는 구조. 격식체에서는 'Of what am I afraid?'지만 구어에서는 전치사 후치." }
+      ]
+    },
+    {
+      eng: "I was scared that bad things would happen, but I never thought about good things.",
+      jikdok: [
+        { e: "I was scared / that bad things would happen,", k: "나는 두려웠습니다 / 나쁜 일들이 일어날까봐," },
+        { e: "but I never thought about good things.", k: "하지만 좋은 일들에 대해서는 전혀 생각하지 않았습니다." }
+      ],
+      grammar: [
+        { name: "감정 형용사 + that절 (scared that)", ex: "I was scared that bad things would happen", point: "scared/afraid/worried/glad 등 감정 형용사 뒤에 that절로 원인 명시. that 생략 가능." }
+      ]
+    },
+    {
+      eng: "When I noticed others taking risks, I knew that I needed to do the same in order to participate.",
+      jikdok: [
+        { e: "When I noticed others taking risks,", k: "다른 사람들이 위험을 감수하는 것을 알아차렸을 때," },
+        { e: "I knew that I needed to do the same / in order to participate.", k: "나는 알았습니다 / 같은 것을 해야 한다는 걸 / 참여하기 위해서." }
+      ],
+      grammar: [
+        { name: "지각동사 + 목적어 + 현재분사 (notice)", ex: "noticed others taking risks", point: "지각동사(notice/see/watch) + 목적어 + V-ing(진행) vs. V(완료 전체). taking은 진행 강조." },
+        { name: "in order to (목적 부사구)", ex: "in order to participate", point: "in order to + V원형 = '~하기 위해'. to만 써도 되나 in order to가 더 명시적." }
+      ]
+    },
+    {
+      eng: "Many people are scared to speak up, but a lot of them do it anyway because they think it's worth it.",
+      jikdok: [
+        { e: "Many people are scared to speak up,", k: "많은 사람들이 발언하는 것이 두렵지만," },
+        { e: "but a lot of them do it anyway / because they think it's worth it.", k: "그들 중 많은 수가 어쨌든 그렇게 합니다 / 그럴 가치가 있다고 생각하기 때문에." }
+      ],
+      grammar: [
+        { name: "be worth + ~ing / it", ex: "they think it's worth it", point: "be worth + 동명사 또는 it. '~할 가치가 있다'. worth 뒤에 to부정사 불가(×)." }
+      ]
+    },
+    {
+      eng: "So I left my comfort zone and started to speak up.",
+      jikdok: [
+        { e: "So I left my comfort zone / and started to speak up.", k: "그래서 나는 안전지대를 벗어났고 / 발언하기 시작했습니다." }
+      ],
+      grammar: [
+        { name: "start + to부정사 / 동명사 (동의)", ex: "started to speak up", point: "start/begin/continue + to V / ~ing 둘 다 가능. 의미 차이 없음. 단, 진행형일 때 ~ing 불가." }
+      ]
+    },
+    {
+      eng: "I grew intellectually and socially by expressing myself more clearly.",
+      jikdok: [
+        { e: "I grew intellectually and socially / by expressing myself more clearly.", k: "나는 지적으로, 사회적으로 성장했습니다 / 자신을 더 명확하게 표현함으로써." }
+      ],
+      grammar: [
+        { name: "전치사 by + 동명사 (수단)", ex: "by expressing myself more clearly", point: "'~함으로써'의 수단. by + V-ing. 재귀대명사 myself(주어=목적어)." }
+      ]
+    },
+    {
+      eng: "I got closer to friends who liked how open I was with them.",
+      jikdok: [
+        { e: "I got closer to friends / who liked / how open I was with them.", k: "나는 친구들과 더 가까워졌습니다 / 그들이 좋아했던 / 내가 얼마나 열린 마음이었는지를." }
+      ],
+      grammar: [
+        { name: "관계대명사 주격 (who)", ex: "friends who liked how open I was", point: "사람 선행사 + who. who절이 friends를 수식. 간접의문문 'how open I was'가 liked의 목적어." }
+      ]
+    },
+    {
+      eng: "Now I have more people with whom I can talk, share my ideas, and learn new things.",
+      jikdok: [
+        { e: "Now I have more people / with whom I can talk, / share my ideas, / and learn new things.", k: "이제 나는 더 많은 사람들이 생겼습니다 / 함께 이야기하고 / 생각을 나누며 / 새로운 것을 배울 수 있는." }
+      ],
+      grammar: [
+        { name: "전치사 + 관계대명사 (with whom)", ex: "people with whom I can talk", point: "'전치사 + 관계대명사' 구조. with whom = who ~ with. 격식 표현으로 수능 어법 빈출." },
+        { name: "병렬 구조 (talk / share / learn)", ex: "talk, share my ideas, and learn new things", point: "조동사 can 뒤 세 동사원형 병렬. and로 마지막 항목 연결." }
+      ]
+    },
+    {
+      eng: "Remember, taking the risk of expressing yourself can be extremely rewarding in unexpected ways.",
+      jikdok: [
+        { e: "Remember, / taking the risk of expressing yourself / can be extremely rewarding / in unexpected ways.", k: "기억하세요 / 자신을 표현하는 위험을 감수하는 것이 / 엄청난 보상이 될 수 있습니다 / 예상치 못한 방식으로." }
+      ],
+      grammar: [
+        { name: "동명사 주어 (taking ~ yourself)", ex: "taking the risk of expressing yourself can be", point: "동명사구가 주어 역할. 단수 취급(can be). risk of + 동명사: '~할 위험/기회'" }
+      ]
+    }
+  ],
+  vocab: [
+    { word: "opinion", meaning: "의견", pos: "n.", deriv: "opinionated (adj.)" },
+    { word: "ridicule", meaning: "조롱하다; 조롱", pos: "v./n.", deriv: "ridiculous (adj.), ridiculously (adv.)" },
+    { word: "consequence", meaning: "결과, 결말", pos: "n.", deriv: "consequent (adj.), consequently (adv.)" },
+    { word: "heated", meaning: "격렬한, 열띤", pos: "adj.", deriv: "heat (n./v.)" },
+    { word: "participate", meaning: "참여하다", pos: "v.", deriv: "participation (n.), participant (n.)" },
+    { word: "comfort zone", meaning: "안전지대, 편안한 영역", pos: "n.", deriv: "comfortable (adj.)" },
+    { word: "intellectually", meaning: "지적으로", pos: "adv.", deriv: "intellectual (adj./n.), intellect (n.)" },
+    { word: "socially", meaning: "사회적으로", pos: "adv.", deriv: "social (adj.), society (n.)" },
+    { word: "rewarding", meaning: "보람 있는, 가치 있는", pos: "adj.", deriv: "reward (n./v.)" },
+    { word: "unexpected", meaning: "예상치 못한", pos: "adj.", deriv: "expect (v.), expectation (n.)" },
+    { word: "express", meaning: "표현하다", pos: "v.", deriv: "expression (n.), expressive (adj.)" },
+    { word: "swallow", meaning: "삼키다; 억누르다", pos: "v.", deriv: "—" }
+  ],
+  grammarSummary: [
+    {
+      title: "1. 동명사 목적어 동사 (consider / avoid / enjoy 등)",
+      body: "'considered speaking up'에서 consider는 목적어로 동명사만 취하는 동사다. 수능에서는 to부정사를 쓰게 하는 오류로 출제된다.",
+      point: "★ 출제포인트: 동명사만 취하는 동사 목록 암기 필수. consider, avoid, finish, mind, give up 등."
+    },
+    {
+      title: "2. 지각동사 + 목적어 + V-ing / V원형",
+      body: "'noticed others taking risks'에서 notice는 지각동사로 목적격보어에 현재분사(taking)나 동사원형을 취한다. 현재분사는 진행 중인 동작 강조.",
+      point: "★ 출제포인트: 지각동사(see/hear/feel/notice) + 목적어 + V-ing vs. 원형. 수동태 전환 시 to 삽입 주의."
+    },
+    {
+      title: "3. 전치사 + 관계대명사 (with whom)",
+      body: "'people with whom I can talk'는 관계대명사절 내 전치사를 관계대명사 앞으로 이동한 격식 표현이다. 'people who I can talk with'로도 쓸 수 있다.",
+      point: "★ 출제포인트: 전치사 + 관계대명사 구조. 전치사 앞에 오면 that 사용 불가(with that ×)."
+    },
+    {
+      title: "4. be worth + 동명사",
+      body: "'they think it's worth it'에서 worth는 뒤에 동명사나 명사를 취한다. 'it's worth doing'처럼 쓰며, 'worth to do(×)'는 오류다.",
+      point: "★ 출제포인트: worth + 동명사 구조. worthwhile + to부정사와 혼동 금지."
+    },
+    {
+      title: "5. 동명사구 주어와 단수 동사",
+      body: "'taking the risk of expressing yourself can be extremely rewarding'에서 동명사구(taking ~)가 문장의 주어로 쓰여 단수 동사 can be와 호응한다.",
+      point: "★ 출제포인트: 동명사구 주어는 항상 단수 취급. 복수 동사로 오류를 만드는 어법 문제 빈출."
+    }
+  ],
+  translation: `수업 토론에서 자신의 의견을 말하나요, 아니면 그냥 침묵하고 혼자만 간직하나요? 여러분들 중 많은 사람들처럼, 저도 종종 두 번째 부류에 속했습니다. 발언하려고 생각할 때마다 내 안의 작은 블랙홀이 내 목소리를 삼켜버리는 것 같았습니다. 조롱당하거나 틀릴 것에 대한 두려움이 항상 머릿속을 맴돌았습니다.
+
+그러던 어느 날, 특히 열띠었던 수업 토론 후에 스스로에게 물었습니다. "나는 무엇이 두려운가?" 나는 나쁜 일들만 생각했지, 좋은 일에 대해서는 한 번도 생각해본 적이 없었습니다. 다른 사람들이 위험을 감수하는 것을 보면서, 나도 참여하려면 똑같이 해야 한다는 것을 알았습니다. 많은 사람들이 발언하는 것을 두려워하면서도, 그럴 가치가 있다고 생각하기 때문에 어쨌든 하고야 맙니다. 그래서 저도 안전지대를 벗어나 발언하기 시작했습니다. 자신을 더 명확하게 표현함으로써 지적으로, 사회적으로 성장했습니다. 열린 마음으로 대화하는 모습을 좋아해준 친구들과 더 가까워졌습니다. 이제는 함께 이야기하고, 생각을 나누며, 새로운 것을 배울 수 있는 사람들이 더 많아졌습니다. 기억하세요. 자신을 표현하는 위험을 감수하는 것은 예상치 못한 방식으로 엄청난 보상을 가져다 줄 수 있습니다.`,
+  topic: {
+    subject: "발언의 두려움을 극복하고 자기표현의 가치를 발견하는 과정",
+    gist: "많은 사람들이 발언을 두려워하지만, 안전지대를 벗어나 자신을 표현하는 위험을 감수할 때 지적·사회적 성장과 예상치 못한 보상을 얻을 수 있다.",
+    flow: ["도입: 발언을 두려워해 침묵하던 자신의 모습", "전환: '무엇이 두려운가?' 자문하며 부정적 생각만 해왔음을 인식", "행동: 안전지대 탈피, 발언 시작 → 지적·사회적 성장", "결론: 자기표현의 위험 감수는 예상 밖의 큰 보상을 가져온다"]
+  },
+  quiz: [
+    {
+      type: 'mc',
+      qnum: 1,
+      question: "1. 다음 글의 주제로 가장 적절한 것은?",
+      options: [
+        "① 수업 토론에서 올바른 의견 제시 방법",
+        "② 침묵이 갖는 사회적 미덕과 가치",
+        "③ 발언의 두려움을 극복하고 자기표현이 가져오는 성장",
+        "④ 학교 친구 관계에서의 갈등 해결 방법",
+        "⑤ 인터넷을 통한 의사소통 방식의 변화"
+      ],
+      answer: 2,
+      explanation: "글쓴이는 발언을 두려워하다가 안전지대를 벗어나 자기표현을 시작한 후 지적·사회적으로 성장했다는 경험을 전달하고 있다."
+    },
+    {
+      type: 'mc',
+      qnum: 2,
+      question: "2. 다음 빈칸에 들어갈 말로 가장 적절한 것은?\n\nI grew intellectually and socially by ___________ myself more clearly.",
+      options: [
+        "① hiding",
+        "② express",
+        "③ expressing",
+        "④ to express",
+        "⑤ expressed"
+      ],
+      answer: 2,
+      explanation: "전치사 by 뒤에는 동명사(~ing)가 와야 한다. 'by expressing' = '표현함으로써'."
+    },
+    {
+      type: 'mc',
+      qnum: 3,
+      question: "3. 다음 밑줄 친 부분 중 어법상 틀린 것은?\n\nWhen I ① noticed others taking risks, I knew I needed to do the same ② in order to participate. Many people are scared ③ to speak up, but they do it anyway because they think it's ④ worth to do it. ⑤ Taking the risk of expressing yourself can be rewarding.",
+      options: [
+        "① noticed others taking risks",
+        "② in order to participate",
+        "③ to speak up",
+        "④ worth to do it",
+        "⑤ Taking the risk"
+      ],
+      answer: 3,
+      explanation: "worth 뒤에는 동명사가 와야 한다. 'worth to do it'은 틀린 표현이며, 'worth doing it'이 올바른 형태다."
+    },
+    {
+      type: 'mc',
+      qnum: 4,
+      question: "4. 다음 글의 내용과 일치하지 않는 것은?",
+      options: [
+        "① 글쓴이는 발언할 때 조롱당하거나 틀릴까봐 두려워했다.",
+        "② 특히 열띤 수업 토론 후 스스로에게 두려움의 원인을 물었다.",
+        "③ 발언 후 친구들과 멀어지고 사회적으로 고립되었다.",
+        "④ 자기표현을 통해 지적으로, 사회적으로 성장했다.",
+        "⑤ 자기표현의 위험 감수는 예상치 못한 방식으로 보람을 줄 수 있다."
+      ],
+      answer: 2,
+      explanation: "본문에서 글쓴이는 발언 후 친구들과 더 가까워졌다(got closer to friends)고 했다. ③이 일치하지 않는다."
+    },
+    {
+      type: 'mc',
+      qnum: 5,
+      question: "5. 주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?\n\n[주어진 글] Like many of you, I often found myself staying silent in class discussions. A little black hole inside of me swallowed my voice.\n\n(A) So I left my comfort zone and started to speak up. I grew intellectually and socially.\n(B) Then, after a heated conversation in class, I asked myself, 'What am I afraid of?'\n(C) I was scared that bad things would happen, but I never thought about good things.",
+      options: [
+        "① (A)-(B)-(C)",
+        "② (A)-(C)-(B)",
+        "③ (B)-(C)-(A)",
+        "④ (C)-(A)-(B)",
+        "⑤ (C)-(B)-(A)"
+      ],
+      answer: 2,
+      explanation: "침묵(주어진 글) → 자문(B) → 부정적 생각만 했음을 인식(C) → 안전지대 탈피·성장(A) 순서가 자연스럽다."
+    }
+  ],
+  written: [
+    {
+      title: "서술형 1. 빈칸 완성",
+      instruction: "다음 빈칸 (A), (B)에 들어갈 말을 본문에서 찾아 각각 알맞은 형태로 쓰시오.",
+      question: "The writer overcame the fear of __(A)__ up by stepping outside the __(B)__ zone, and as a result, grew both intellectually and socially.",
+      modelAnswer: "(A) speaking  (B) comfort"
+    },
+    {
+      title: "서술형 2. 내용 서술",
+      instruction: "글쓴이가 발언(speak up)을 시작한 후 얻게 된 두 가지 결과를 영어로 쓰시오. (완전한 문장, 각 15단어 내외)",
+      question: "",
+      modelAnswer: "① The writer grew intellectually and socially by expressing himself more clearly. ② He got closer to friends who liked how open he was with them."
+    }
+  ]
+},
+
+/* ── PASSAGE 2 ── */
+{
+  id: 'p2',
+  num: 'Passage 3',
+  title: 'Use Energy on What You Can Control',
+  author: 'Abigail Princeton · Class of 2022',
+  fullText: [
+    `As I worked through my second year into my third in college, I had more troubles balancing school and personal life. I would get excited, anxious, worried, and bored all at once and then separately. I would get exhausted when I had to write a report for my courses, mediate a disaster between friends, and respond to the comments on my online journal. I was drowning in a sea of responsibilities, concerns, and anxieties, and that was when I read an article with a simple insight.`,
+    `The article advised me to draw two big circles, with myself in the center. The smaller circle is my circle of influence, and I have direct control over the things inside it: what I eat and drink, how I behave, or what I do after school. The bigger circle is called my circle of concern: things I worry about but have no direct control over. For example, I have no direct control over how my professor will react to my report, but I do have control over the amount of research I do for it. Believing that everything was in my circle of influence left me stressed out and constantly exhausted. By wasting less energy on my circle of concern, I was able to invest more energy into things that mattered. I no longer worry about what my friends think, and I focus on my own actions. I don't get anxious over what might be on the test, and instead I put in every effort to understand the concepts themselves. Now, I only put my mental and physical energy into my circle of influence: eating healthy, staying in shape, and working hard.`
+  ],
+  sentences: [
+    {
+      eng: "As I worked through my second year into my third in college, I had more troubles balancing school and personal life.",
+      jikdok: [
+        { e: "As I worked through / my second year into my third / in college,", k: "대학에서 2학년을 지나 3학년으로 올라가면서," },
+        { e: "I had more troubles / balancing school and personal life.", k: "나는 더 많은 어려움을 겪었습니다 / 학업과 개인 생활의 균형을 맞추는 데." }
+      ],
+      grammar: [
+        { name: "have trouble ~ing (어려움 표현)", ex: "had more troubles balancing school", point: "have trouble/difficulty + ~ing: '~하는 데 어려움을 겪다'. to balance(×). 전치사구처럼 작동." },
+        { name: "시간 부사절 (as절)", ex: "As I worked through my second year", point: "as = '~하면서, ~함에 따라'. 동시 진행 또는 점진적 변화 표현." }
+      ]
+    },
+    {
+      eng: "I would get excited, anxious, worried, and bored all at once and then separately.",
+      jikdok: [
+        { e: "I would get / excited, anxious, worried, and bored / all at once and then separately.", k: "나는 겪곤 했습니다 / 흥분하고, 불안하고, 걱정되고, 지루함을 / 한꺼번에, 그리고 따로따로." }
+      ],
+      grammar: [
+        { name: "would (과거의 습관·반복)", ex: "I would get excited", point: "would + V원형: '~하곤 했다'. 과거의 규칙적 습관. used to와 유사하나 상태동사에는 would 불가." },
+        { name: "병렬 구조 (형용사 나열)", ex: "excited, anxious, worried, and bored", point: "get + 형용사 보어 4개 병렬. 모두 감정 형용사(-ed형). 쉼표 + and 연결." }
+      ]
+    },
+    {
+      eng: "I would get exhausted when I had to write a report for my courses, mediate a disaster between friends, and respond to the comments on my online journal.",
+      jikdok: [
+        { e: "I would get exhausted / when I had to / write a report for my courses, / mediate a disaster between friends, / and respond to the comments on my online journal.", k: "나는 지쳐버리곤 했습니다 / ~해야 할 때 / 수업 보고서를 쓰고 / 친구들 사이의 문제를 중재하고 / 온라인 일지에 달리는 댓글에 답해야 했을 때." }
+      ],
+      grammar: [
+        { name: "had to (의무·필요)", ex: "when I had to write", point: "had to + 동사원형: 과거의 의무/필요. must의 과거 대용 표현." },
+        { name: "병렬 구조 (동사원형 3개)", ex: "write ~ mediate ~ and respond", point: "had to 뒤 동사원형 3개 병렬. write / mediate / respond 모두 원형 유지." }
+      ]
+    },
+    {
+      eng: "I was drowning in a sea of responsibilities, concerns, and anxieties, and that was when I read an article with a simple insight.",
+      jikdok: [
+        { e: "I was drowning / in a sea of responsibilities, concerns, and anxieties,", k: "나는 익사하고 있었습니다 / 책임, 걱정, 불안의 바다 속에서," },
+        { e: "and that was when I read an article with a simple insight.", k: "그때가 바로 내가 간단한 통찰이 담긴 글을 읽었을 때였습니다." }
+      ],
+      grammar: [
+        { name: "that was when ~ (강조 구문)", ex: "that was when I read an article", point: "'그때가 바로 ~한 때였다'. it ~ that 강조 구문의 변형. 특정 시간을 강조." }
+      ]
+    },
+    {
+      eng: "The article advised me to draw two big circles, with myself in the center.",
+      jikdok: [
+        { e: "The article advised me / to draw two big circles, / with myself in the center.", k: "그 글은 나에게 조언했습니다 / 두 개의 큰 원을 그리라고 / 나 자신을 중심에 두고." }
+      ],
+      grammar: [
+        { name: "advise + 목적어 + to부정사 (5형식)", ex: "advised me to draw two big circles", point: "advise/ask/tell/encourage + 목적어 + to V. 5형식 목적격보어 구조." },
+        { name: "with + 명사 + 전치사구 (부대 상황)", ex: "with myself in the center", point: "with + 목적어 + 보어(형용사/분사/전치사구): 부대 상황 표현. '~를 ~한 상태로'" }
+      ]
+    },
+    {
+      eng: "The smaller circle is my circle of influence, and I have direct control over the things inside it: what I eat and drink, how I behave, or what I do after school.",
+      jikdok: [
+        { e: "The smaller circle is my circle of influence,", k: "더 작은 원은 나의 영향권이고," },
+        { e: "and I have direct control over the things inside it: / what I eat and drink, / how I behave, / or what I do after school.", k: "나는 그 안의 것들을 직접 통제할 수 있습니다: / 무엇을 먹고 마시는지, / 어떻게 행동하는지, / 방과 후 무엇을 하는지." }
+      ],
+      grammar: [
+        { name: "콜론(:) 예시·열거", ex: "the things inside it: what I eat and drink, how I behave, or what I do", point: "콜론 뒤에 앞 명사를 구체화하는 예시 열거. 간접의문문 3개 병렬." }
+      ]
+    },
+    {
+      eng: "The bigger circle is called my circle of concern: things I worry about but have no direct control over.",
+      jikdok: [
+        { e: "The bigger circle is called / my circle of concern: / things I worry about / but have no direct control over.", k: "더 큰 원은 / 나의 관심권이라고 불립니다: / 내가 걱정하지만 / 직접 통제할 수 없는 것들." }
+      ],
+      grammar: [
+        { name: "수동태 (be called)", ex: "is called my circle of concern", point: "call A B → A is called B (수동). 명사 보어를 그대로 유지. 'is named/known as'와 유사." }
+      ]
+    },
+    {
+      eng: "For example, I have no direct control over how my professor will react to my report, but I do have control over the amount of research I do for it.",
+      jikdok: [
+        { e: "I have no direct control / over how my professor will react to my report,", k: "나는 직접 통제할 수 없습니다 / 교수님이 내 보고서에 어떻게 반응할지를," },
+        { e: "but I do have control / over the amount of research I do for it.", k: "하지만 나는 통제할 수 있습니다 / 내가 그것을 위해 하는 연구의 양을." }
+      ],
+      grammar: [
+        { name: "do 강조 조동사", ex: "I do have control", point: "일반동사 앞에 do/does/did로 의미 강조. '정말로 ~하다'. 앞 부정 내용과 대조." },
+        { name: "간접의문문 (how절)", ex: "how my professor will react to my report", point: "전치사 over의 목적어로 쓰인 간접의문문. 어순: how + 주어 + will + 동사원형." }
+      ]
+    },
+    {
+      eng: "Believing that everything was in my circle of influence left me stressed out and constantly exhausted.",
+      jikdok: [
+        { e: "Believing that everything was / in my circle of influence / left me / stressed out and constantly exhausted.", k: "모든 것이 / 나의 영향권 안에 있다고 믿는 것이 / 나를 남겨두었습니다 / 스트레스받고 끊임없이 지쳐있게." }
+      ],
+      grammar: [
+        { name: "동명사구 주어 + leave + 목적어 + 보어 (5형식)", ex: "Believing ~ left me stressed out and exhausted", point: "동명사구(Believing ~)가 주어. leave + 목적어 + 형용사(보어): '~를 ~한 상태로 만들다'" }
+      ]
+    },
+    {
+      eng: "By wasting less energy on my circle of concern, I was able to invest more energy into things that mattered.",
+      jikdok: [
+        { e: "By wasting less energy / on my circle of concern,", k: "관심권에 에너지를 덜 낭비함으로써," },
+        { e: "I was able to invest more energy / into things that mattered.", k: "나는 더 많은 에너지를 투자할 수 있었습니다 / 중요한 것들에." }
+      ],
+      grammar: [
+        { name: "by + 동명사 (수단)", ex: "By wasting less energy", point: "전치사 by + 동명사: '~함으로써' 수단. 문장 앞에서 부사적으로 기능." },
+        { name: "관계대명사 that (주격)", ex: "things that mattered", point: "선행사 things를 수식하는 주격 관계대명사 that. matter = '중요하다' (자동사)." }
+      ]
+    },
+    {
+      eng: "I no longer worry about what my friends think, and I focus on my own actions.",
+      jikdok: [
+        { e: "I no longer worry / about what my friends think,", k: "나는 더 이상 걱정하지 않습니다 / 친구들이 어떻게 생각하는지를," },
+        { e: "and I focus on my own actions.", k: "그리고 나는 내 자신의 행동에 집중합니다." }
+      ],
+      grammar: [
+        { name: "no longer (더 이상 ~않다)", ex: "I no longer worry", point: "no longer = not ~ any more/longer. 부정 빈도 부사로 동사 앞 위치. 수능 어휘·어법 빈출." }
+      ]
+    },
+    {
+      eng: "I don't get anxious over what might be on the test, and instead I put in every effort to understand the concepts themselves.",
+      jikdok: [
+        { e: "I don't get anxious / over what might be on the test,", k: "나는 불안해지지 않습니다 / 시험에 무엇이 나올지에 대해," },
+        { e: "and instead I put in every effort / to understand the concepts themselves.", k: "대신에 나는 모든 노력을 기울입니다 / 개념 자체를 이해하기 위해." }
+      ],
+      grammar: [
+        { name: "목적의 to부정사", ex: "put in every effort to understand", point: "'~하기 위해'의 목적 부사절. put in effort = '노력을 기울이다'" },
+        { name: "재귀강조 themselves", ex: "the concepts themselves", point: "재귀대명사 강조 용법: '바로 그 개념들 자체를'. 문장 뒤 위치로 명사 강조." }
+      ]
+    },
+    {
+      eng: "Now, I only put my mental and physical energy into my circle of influence: eating healthy, staying in shape, and working hard.",
+      jikdok: [
+        { e: "Now, I only put / my mental and physical energy / into my circle of influence: / eating healthy, / staying in shape, / and working hard.", k: "이제 나는 오직 쏟아붓습니다 / 정신적·신체적 에너지를 / 나의 영향권에: / 건강하게 먹고, / 몸을 유지하고, / 열심히 일하는 것에." }
+      ],
+      grammar: [
+        { name: "동명사 병렬 (콜론 이후 열거)", ex: "eating healthy, staying in shape, and working hard", point: "전치사 into의 목적어들. 동명사 3개 병렬. 영향권의 구체적 예시 열거." }
+      ]
+    }
+  ],
+  vocab: [
+    { word: "balance", meaning: "균형을 맞추다; 균형", pos: "v./n.", deriv: "balanced (adj.)" },
+    { word: "exhausted", meaning: "지친, 탈진한", pos: "adj.", deriv: "exhaust (v.), exhaustion (n.)" },
+    { word: "mediate", meaning: "중재하다", pos: "v.", deriv: "mediation (n.), mediator (n.)" },
+    { word: "responsibility", meaning: "책임", pos: "n.", deriv: "responsible (adj.), responsibly (adv.)" },
+    { word: "anxiety", meaning: "불안, 걱정", pos: "n.", deriv: "anxious (adj.), anxiously (adv.)" },
+    { word: "insight", meaning: "통찰, 깨달음", pos: "n.", deriv: "insightful (adj.)" },
+    { word: "influence", meaning: "영향권; 영향을 주다", pos: "n./v.", deriv: "influential (adj.)" },
+    { word: "concern", meaning: "걱정, 관심; 관계하다", pos: "n./v.", deriv: "concerned (adj.)" },
+    { word: "invest", meaning: "투자하다", pos: "v.", deriv: "investment (n.), investor (n.)" },
+    { word: "stressed out", meaning: "극심하게 스트레스를 받은", pos: "adj.", deriv: "stress (n./v.)" },
+    { word: "concept", meaning: "개념", pos: "n.", deriv: "conceptual (adj.)" },
+    { word: "constantly", meaning: "끊임없이, 지속적으로", pos: "adv.", deriv: "constant (adj.)" }
+  ],
+  grammarSummary: [
+    {
+      title: "1. 동명사구 주어 (Believing that ~)",
+      body: "'Believing that everything was in my circle of influence left me stressed out'에서 Believing ~ influence까지가 주어. 동명사구 주어는 단수 취급(left 사용).",
+      point: "★ 출제포인트: 동명사구 주어 → 단수 동사. 또한 leave + 목적어 + 형용사(보어) 5형식 구조 확인."
+    },
+    {
+      title: "2. 조동사 would (과거 습관)",
+      body: "'I would get excited'와 'I would get exhausted'에서 would는 과거의 반복적 습관을 나타낸다. used to와 달리 상태 동사에는 쓸 수 없다.",
+      point: "★ 출제포인트: would(습관) vs. used to(습관+과거 상태). 'I would know(×)' vs. 'I used to know(○)'."
+    },
+    {
+      title: "3. 강조 do 조동사",
+      body: "'I do have control over the amount of research'에서 do는 강조 조동사다. 앞 문장의 부정적 내용과 대조하며 '실제로 통제할 수 있다'는 것을 강조한다.",
+      point: "★ 출제포인트: 강조 do/does/did 뒤에는 반드시 동사원형. 수일치(does/do) 주의."
+    },
+    {
+      title: "4. advise + 목적어 + to부정사 (5형식)",
+      body: "'The article advised me to draw two big circles'는 advise + 목적어 + to V의 5형식 구조다. advise me drawing(×)로 출제되는 오류 유의.",
+      point: "★ 출제포인트: advise/tell/ask/encourage/allow + 목적어 + to부정사. to 생략 불가."
+    },
+    {
+      title: "5. have trouble ~ing (동명사 관용 표현)",
+      body: "'had more troubles balancing school and personal life'에서 have trouble은 뒤에 동명사를 취하는 관용 표현이다. to balance(×)는 오류.",
+      point: "★ 출제포인트: have trouble/difficulty/a hard time + ~ing. in 생략 가능(have trouble (in) ~ing)."
+    }
+  ],
+  translation: `대학 2학년에서 3학년으로 올라가면서 학업과 개인 생활의 균형을 맞추는 데 점점 더 많은 어려움을 겪었습니다. 흥분하고, 불안하고, 걱정되고, 지루함을 한꺼번에, 또는 따로따로 느끼곤 했습니다. 수업 보고서를 쓰고, 친구들 사이의 문제를 중재하고, 온라인 일지의 댓글에 답해야 할 때면 지쳐버리곤 했습니다. 책임감, 걱정, 불안의 바다 속에서 허우적거리고 있었는데, 그때 간단한 통찰이 담긴 글을 읽게 되었습니다.
+
+그 글은 나 자신을 중심에 두고 두 개의 큰 원을 그리라고 조언했습니다. 더 작은 원은 나의 '영향권'으로, 내가 직접 통제할 수 있는 것들입니다. 무엇을 먹고 마실지, 어떻게 행동할지, 방과 후 무엇을 할지 같은 것들이죠. 더 큰 원은 나의 '관심권'으로, 내가 걱정하지만 직접 통제할 수 없는 것들입니다. 예를 들어, 교수님이 내 보고서에 어떻게 반응할지는 통제할 수 없지만, 그 보고서를 위해 얼마나 조사하는지는 통제할 수 있습니다. 모든 것이 영향권 안에 있다고 믿었을 때 나는 스트레스와 끊임없는 피로에 시달렸습니다. 관심권에 에너지를 덜 낭비함으로써 중요한 것들에 더 많은 에너지를 투자할 수 있었습니다. 친구들이 뭘 생각하는지 더 이상 걱정하지 않고, 내 행동에 집중합니다. 시험에 무엇이 나올지 불안해하지 않고, 개념 자체를 이해하는 데 모든 노력을 기울입니다. 이제 나는 오직 영향권에만 정신적·신체적 에너지를 쏟습니다. 건강하게 먹고, 몸을 유지하고, 열심히 노력하는 것에.`,
+  topic: {
+    subject: "영향권과 관심권의 구분을 통한 에너지 집중과 스트레스 관리",
+    gist: "통제 가능한 영향권과 통제 불가능한 관심권을 구분하고, 에너지를 영향권에 집중함으로써 스트레스를 줄이고 진정으로 중요한 것에 몰입할 수 있다.",
+    flow: ["도입: 학업·개인 생활의 과부하로 스트레스와 탈진 경험", "전환: 두 개의 원(영향권 vs 관심권) 개념 소개", "적용: 통제 가능한 것에만 에너지 집중 → 구체적 행동 변화", "결론: 영향권(건강·행동·노력)에만 에너지 투자"]
+  },
+  quiz: [
+    {
+      type: 'mc',
+      qnum: 1,
+      question: "1. 다음 글의 주제로 가장 적절한 것은?",
+      options: [
+        "① 대학 생활에서의 시간 관리 기술",
+        "② 온라인 일지를 통한 스트레스 해소 방법",
+        "③ 친구 관계에서 발생하는 갈등 중재 전략",
+        "④ 통제 가능한 것과 불가능한 것을 구분해 에너지를 집중하는 지혜",
+        "⑤ 대학에서 학업과 취미를 병행하는 방법"
+      ],
+      answer: 3,
+      explanation: "글 전체는 영향권(통제 가능)과 관심권(통제 불가능)을 구분하고, 영향권에 에너지를 집중하면 스트레스가 줄고 성장할 수 있다는 주제를 다루고 있다."
+    },
+    {
+      type: 'mc',
+      qnum: 2,
+      question: "2. 다음 빈칸에 들어갈 말로 가장 적절한 것은?\n\nBy wasting less energy on my circle of concern, I was able to ___________ more energy into things that mattered.",
+      options: [
+        "① lose",
+        "② waste",
+        "③ invest",
+        "④ drain",
+        "⑤ spend carelessly"
+      ],
+      answer: 2,
+      explanation: "본문의 'invest more energy into things that mattered'에서 invest(투자하다)가 들어간다. '관심권의 에너지 낭비를 줄여, 중요한 것에 에너지를 투자했다'는 흐름."
+    },
+    {
+      type: 'mc',
+      qnum: 3,
+      question: "3. 다음 밑줄 친 부분 중 어법상 틀린 것은?\n\nThe article ① advised me to draw two circles. The bigger circle ② is called my circle of concern. Believing that everything ③ was in my circle of influence left me ④ stressing out. By ⑤ wasting less energy on it, I could invest more.",
+      options: [
+        "① advised me to draw",
+        "② is called my circle of concern",
+        "③ was in my circle of influence",
+        "④ stressing out",
+        "⑤ wasting less energy"
+      ],
+      answer: 3,
+      explanation: "leave + 목적어 + 형용사(보어) 구조이므로 'stressed out'이 와야 한다. 'stressing out'은 동사가 되어 5형식 구조를 이룰 수 없다."
+    },
+    {
+      type: 'mc',
+      qnum: 4,
+      question: "4. 다음 글의 내용과 일치하지 않는 것은?",
+      options: [
+        "① 글쓴이는 대학 2~3학년 때 학업과 개인 생활의 균형으로 어려움을 겪었다.",
+        "② 영향권이란 자신이 직접 통제할 수 있는 것들을 의미한다.",
+        "③ 교수님의 반응은 글쓴이의 영향권에 속한다.",
+        "④ 관심권에 에너지를 덜 쓰자 중요한 것에 더 집중할 수 있었다.",
+        "⑤ 글쓴이는 시험 범위 대신 개념 이해에 노력을 기울인다."
+      ],
+      answer: 2,
+      explanation: "본문에서 교수님의 반응(how my professor will react)은 직접 통제할 수 없는 '관심권'에 속한다고 명시했다. ③이 일치하지 않는다."
+    },
+    {
+      type: 'mc',
+      qnum: 5,
+      question: "5. 주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?\n\n[주어진 글] I was drowning in a sea of responsibilities and anxieties, and that was when I read an article with a simple insight.\n\n(A) By wasting less energy on my circle of concern, I was able to invest more energy into things that mattered.\n(B) The article advised me to draw two big circles — a circle of influence and a circle of concern.\n(C) Believing that everything was in my circle of influence left me stressed out and constantly exhausted.",
+      options: [
+        "① (A)-(B)-(C)",
+        "② (A)-(C)-(B)",
+        "③ (B)-(C)-(A)",
+        "④ (B)-(A)-(C)",
+        "⑤ (C)-(B)-(A)"
+      ],
+      answer: 2,
+      explanation: "익사 느낌(주어진 글) → 두 원 개념 소개(B) → 영향권만 있다고 믿었을 때의 문제(C) → 구분 후 에너지 집중의 효과(A) 순서가 자연스럽다."
+    }
+  ],
+  written: [
+    {
+      title: "서술형 1. 빈칸 완성",
+      instruction: "다음 빈칸 (A), (B)에 들어갈 말을 본문에서 찾아 각각 알맞은 형태로 쓰시오.",
+      question: "The writer divides life into two circles: the circle of __(A)__, which contains things under direct control, and the circle of __(B)__, which contains things one worries about but cannot control.",
+      modelAnswer: "(A) influence  (B) concern"
+    },
+    {
+      title: "서술형 2. 내용 서술",
+      instruction: "글쓴이가 '관심권'과 '영향권'을 구분한 후 일상에서 구체적으로 달라진 태도를 두 가지 우리말로 쓰시오. (각 20자 내외)",
+      question: "",
+      modelAnswer: "① 친구들의 시선을 걱정하는 대신 자신의 행동에 집중하게 되었다. ② 시험 범위를 불안해하는 대신 개념 자체를 이해하는 데 노력을 기울이게 되었다."
+    }
+  ]
+}
+
+]; // end passages
+
+/* ═══════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════ */
+let currentPassage = 0;
+let currentTab = 'full-text';
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════ */
+function selectPassage(idx) {
+  currentPassage = idx;
+  document.querySelectorAll('.passage-btn').forEach((b,i) => b.classList.toggle('active', i===idx));
+  renderContent();
+}
+
+function selectTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('onclick').includes("'"+tab+"'")));
+  renderContent();
+}
+
+/* ═══════════════════════════════════════════
+   RENDER
+═══════════════════════════════════════════ */
+function renderContent() {
+  const p = passages[currentPassage];
+  const c = document.getElementById('content');
+  c.innerHTML = '';
+
+  const header = `
+    <div class="passage-header">
+      <div class="label">${p.num} · Bisang-1</div>
+      <h1>${p.title}</h1>
+      <div class="author">${p.author}</div>
+    </div>`;
+
+  if (currentTab === 'full-text') c.innerHTML = header + renderFullText(p);
+  else if (currentTab === 'analysis') c.innerHTML = header + renderAnalysis(p);
+  else if (currentTab === 'vocab') c.innerHTML = header + renderVocab(p);
+  else if (currentTab === 'translation') c.innerHTML = header + renderTranslation(p);
+  else if (currentTab === 'topic') c.innerHTML = header + renderTopic(p);
+  else if (currentTab === 'quiz') c.innerHTML = header + renderQuiz(p);
+}
+
+/* ── FULL TEXT ── */
+function renderFullText(p) {
+  return `
+    <div class="section-title"><span class="icon">①</span> 전문</div>
+    <div class="full-text-box">
+      ${p.fullText.map(para => `<p>${para}</p>`).join('')}
+    </div>`;
+}
+
+/* ── ANALYSIS ── */
+function renderAnalysis(p) {
+  const circled = ['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩','⑪','⑫','⑬','⑭','⑮','⑯','⑰','⑱','⑲','⑳'];
+  let html = `<div class="section-title"><span class="icon">②</span> 문장분석</div>`;
+  p.sentences.forEach((s, i) => {
+    html += `<div class="sentence-block">
+      <div class="sent-num">${circled[i] || (i+1)}</div>
+      <div class="eng-box">${s.eng}</div>
+      <div class="jikdok">`;
+    s.jikdok.forEach(j => {
+      html += `<span class="eng-part">${j.e}</span><span class="kor-part">${j.k}</span>`;
+    });
+    html += `</div><div class="grammar-bullets">`;
+    s.grammar.forEach(g => {
+      html += `<div class="grammar-item">
+        <span class="g-name">◆ ${g.name}</span><br>
+        <span class="g-ex">▶ ${g.ex}</span><br>
+        <span class="g-point">★ ${g.point}</span>
+      </div>`;
+    });
+    html += `</div></div>`;
+  });
+  return html;
+}
+
+/* ── VOCAB ── */
+function renderVocab(p) {
+  let html = `<div class="section-title"><span class="icon">③</span> 핵심단어 및 표현</div>`;
+  p.vocab.forEach(v => {
+    html += `<div class="vocab-item">
+      <span class="vocab-word">◆ ${v.word}</span>
+      <span class="vocab-meaning">${v.meaning}</span>
+      <span class="vocab-pos">${v.pos}</span>
+      <span class="vocab-deriv">${v.deriv}</span>
+    </div>`;
+  });
+  return html;
+}
+
+/* ── TRANSLATION ── */
+function renderTranslation(p) {
+  const paras = p.translation.split('\n\n').filter(x=>x.trim());
+  return `<div class="section-title"><span class="icon">④</span> 전문해석</div>
+    <div class="translation-text">${paras.map(par=>`<p style="margin-bottom:14px">${par}</p>`).join('')}</div>`;
+}
+
+/* ── TOPIC ── */
+function renderTopic(p) {
+  const stepsHtml = p.topic.flow.map(s=>`<div class="flow-step">${s}</div>`).join('');
+  return `<div class="section-title"><span class="icon">⑤</span> 주제·요지·구조</div>
+    <div class="topic-card">
+      <div class="topic-label">주제 (Topic)</div>
+      <div class="topic-content">${p.topic.subject}</div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-label">요지 (Main Idea)</div>
+      <div class="topic-content">${p.topic.gist}</div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-label">구조 흐름 (Structure)</div>
+      <div class="flow-steps">${stepsHtml}</div>
+    </div>`;
+}
+
+/* ── QUIZ ── */
+function renderQuiz(p) {
+  let html = `<div class="section-title"><span class="icon">⑥</span> 변형문제 & 서술형</div>`;
+
+  p.quiz.forEach((q, qi) => {
+    const qid = `${p.id}_q${qi}`;
+    const opts = q.options.map((opt, oi) => {
+      return `<button class="quiz-option" id="${qid}_o${oi}" onclick="checkAnswer('${qid}',${oi},${q.answer},'${qid}_exp')">${opt}</button>`;
+    }).join('');
+
+    const qText = q.question.replace(/\n/g, '<br>');
+    html += `<div class="quiz-item" id="${qid}_wrap">
+      <div class="quiz-q">${qText}</div>
+      <div class="quiz-options">${opts}</div>
+      <div class="quiz-explanation" id="${qid}_exp">💡 ${q.explanation}</div>
+      <button class="quiz-reset" id="${qid}_reset" onclick="resetQuiz('${qid}',${q.options.length})">↺ 다시 풀기</button>
+    </div>`;
+  });
+
+  // Written
+  p.written.forEach((w, wi) => {
+    const wid = `${p.id}_w${wi}`;
+    html += `<div class="written-q">
+      <div class="wq-title">${w.title}</div>
+      <div class="wq-cond">📌 조건: ${w.instruction}</div>
+      ${w.question ? `<div class="quiz-passage">${w.question}</div>` : ''}
+      <textarea id="${wid}_ta" placeholder="여기에 답안을 작성하세요..."></textarea>
+      <br>
+      <button class="check-answer-btn" onclick="toggleModel('${wid}_ma')">모범답안 확인</button>
+      <div class="model-answer" id="${wid}_ma">
+        <div class="ma-label">✅ 모범답안</div>
+        ${w.modelAnswer}
+      </div>
+    </div>`;
+  });
+
+  return html;
+}
+
+function checkAnswer(qid, chosen, correct, expId) {
+  const opts = document.querySelectorAll(`[id^="${qid}_o"]`);
+  opts.forEach(o => o.disabled = true);
+  const isRight = chosen === correct;
+  opts[chosen].classList.add(isRight ? 'correct' : 'wrong');
+  if (!isRight) opts[correct].classList.add('correct');
+  document.getElementById(expId).classList.add('show');
+  document.getElementById(qid+'_reset').classList.add('show');
+}
+
+function resetQuiz(qid, numOpts) {
+  for (let i = 0; i < numOpts; i++) {
+    const o = document.getElementById(`${qid}_o${i}`);
+    if (o) { o.disabled = false; o.classList.remove('correct','wrong'); }
+  }
+  document.getElementById(qid+'_exp').classList.remove('show');
+  document.getElementById(qid+'_reset').classList.remove('show');
+}
+
+function toggleModel(id) {
+  document.getElementById(id).classList.toggle('show');
+}
+
+/* ── INIT ── */
+renderContent();
+</script>
+</body>
+</html>
